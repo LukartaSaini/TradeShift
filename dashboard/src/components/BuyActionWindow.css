@@ -1,0 +1,78 @@
+.container {
+  --radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  background: #161b22;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: default;
+  box-sizing: border-box;
+  z-index: 200;
+  border-radius: var(--radius);
+  border: 1px solid #21262d;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
+}
+
+.dragging { opacity: 0; }
+
+.container .header {
+  width: 100%;
+  background: #00d4ff;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.header h3 { color: #0d1117; font-size: 1rem; font-weight: 700; margin: 0; }
+.header h3 span { font-size: 0.75rem; font-weight: 600; margin-left: 6px; }
+
+.market-options { font-weight: 400; color: #0d1117; font-size: 0.8rem; }
+.market-options label, .order-validity label input { margin-right: 6px; cursor: pointer; }
+.market-options input[type="radio"] { cursor: pointer; margin-right: 6px; }
+
+.tab { width: 100%; box-sizing: border-box; background-color: #0d1117; border-bottom: 1px solid #21262d; }
+.tab button { border: none; padding: 12px 16px; background: transparent; color: #00d4ff; font-weight: 500; font-size: 0.85rem; cursor: pointer; }
+
+.regular-order { padding: 16px 20px 20px; background-color: #161b22; }
+.regular-order label { font-size: 0.8rem; cursor: pointer; color: #8b949e; }
+.order-validity { width: 70%; display: flex; align-items: center; justify-content: space-between; }
+.order-validity label span { color: #484f58; }
+
+.inputs { display: flex; align-items: center; gap: 12px; margin-top: 12px; margin-bottom: 12px; }
+.inputs fieldset { flex: 1; box-sizing: border-box; border: 1px solid #30363d; border-radius: 8px; }
+.inputs fieldset legend { margin-left: 10px; font-size: 0.75rem; padding: 0 4px; color: #8b949e; }
+.inputs fieldset:last-of-type legend { color: #484f58; }
+.inputs fieldset input { border: none; width: 100%; min-height: 38px; padding: 0 12px; box-sizing: border-box; font-size: 1rem; background: transparent; color: #e6edf3; }
+
+.options { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; }
+.options span { color: #00d4ff; font-size: 0.8rem; cursor: pointer; }
+
+.buttons {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px;
+  background: #161b22;
+}
+
+.buttons span { font-size: 0.85rem; color: #6e7681; }
+
+.btn-grey { background: #21262d; color: #8b949e; border: 1px solid #30363d; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+.btn-grey:hover { background: #30363d; }
+
+.btn-blue { background: #00d4ff; color: #0d1117; font-weight: 700; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+.btn-blue:hover { opacity: 0.85; }
+
+.inputs fieldset input:focus { outline: none; }
+.inputs fieldset input:disabled { cursor: not-allowed; color: #484f58; }
